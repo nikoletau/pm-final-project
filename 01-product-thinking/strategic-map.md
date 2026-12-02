@@ -1,11 +1,7 @@
-# Strategic Discovery Map
-
-> **Module 1 · Lab 1.** Repo file `01-product-thinking/strategic-map.md` — part of your submission.
-> Do the lab in the **Module 1 · Exercise 1 Guide** (linked from the Module 1 deck), then click **⬇ Download .md** — it saves as this exact file. Commit it here.
-> It's the discovery groundwork behind your `problem-hook.md`.
+# Strategic Discovery Map (Module 1)
 
 ## Responses
-
-- **Feature with no strategic answer (why is this a 12-week priority?):** _(not filled in)_
-- **Feature that looks "correct" but has zero strategic weight:** _(not filled in)_
-- **V3 vs your Step 1 baseline — what changed, and was it your PM knowledge that forced usefulness?:** _(not filled in)_
+- **Write one feature from the map that, if an engineer asked “why is this a priority for our 12-week roadmap?”, you honestly could not give a strategic answer for.:** Personal Challenges, because it could increase engagement, but its strategic value is less evident comparing to the other core features
+- **Write one feature that looks “correct” for the app but has zero strategic weight, you have no idea if it helps the company make money or whether a single user actually asked for it.:** Daily hydration badges and achievements, because this feature looks engaging and fun. However, there is no clear evidence that virtual badges significantly improve user engagement compared to other features. While gamification can be an effective way to encourage users to interact with the app more frequently, I don't think it is important ad features that solve a clear user need. Although it seems like a nice to have, its strategic value is uncertain and its priority is relatively low.
+- **Compare V3 to your Step 1 baseline. What changed, and is the output objectively better, did the AI get smarter, or did your added PM knowledge (JTBD, effort/impact, retention) force it to be useful?:** I noticed that the second mind map is more focused and strategically relevant. The prompt includes product management concepts such as JTBD, friction, effort vs. impact and so on, which help the model prioritize features and user needs more effectively. Overall, the output is better, because the prompt injected product-management frameworks that constrained the model into producing something strategically useful.
+- **Key takeaway: how does this prove the PM’s role is to think while the AI’s role is to execute?:** The difference between the two mind maps demonstrates that AI is most effective when guided by strong product thinking. The PM provides the strategic context, frameworks, and prioritization criteria, while the AI executes and generates the output. Better thinking lead to a better result, which highlights that the PM's role is to frame the problem and make decisions, not just produce artifacts.
