@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RouteLogic · Driver Alerts Prototype</title>
+<style>
+:root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#15263b;background:#e9edf2;font-synthesis:none}
+*{box-sizing:border-box}body{margin:0;padding:24px 14px;background:#e9edf2}.app{max-width:520px;margin:auto}.brand{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.brand h1{font-size:24px;margin:0}.muted{color:#64748b}.tiny{font-size:12px}.panel{background:#fff;border-radius:20px;padding:18px;margin-bottom:14px;box-shadow:0 3px 14px #15263b0b}.topline,.between,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.row{justify-content:flex-start}.driver-icon{width:38px;height:38px;border-radius:12px;background:#15263b;color:white;display:grid;place-items:center;font-size:19px}.pill{font-size:11px;font-weight:700;padding:5px 9px;border-radius:999px;background:#e2e8f0;color:#334155}.green{background:#dcfce7;color:#166534}.red{background:#fee2e2;color:#991b1b}.amber{background:#fef3c7;color:#92400e}.blue{background:#dbeafe;color:#1d4ed8}.controls{background:#15263b;color:white;border-radius:20px;padding:16px;margin-bottom:14px}.controls .muted{color:#aabbcf}.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}.btn{border:0;border-radius:10px;padding:11px 13px;font-weight:650;font-size:13px;cursor:pointer;background:#2563eb;color:#fff}.btn.secondary{background:#f1f5f9;color:#334155;border:1px solid #dbe2ea}.btn.ghost{background:transparent;color:#334155;padding:7px}.btn.success{background:#15803d}.btn:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}.tabs .btn{padding:9px 4px;font-size:12px}.tabs .active{background:#2563eb;color:white;border-color:#2563eb}.screen{background:#fff;border-radius:16px;padding:16px;min-height:360px}.screen h2{font-size:21px;margin:0 0 5px}.screen h3{font-size:16px;margin:0}.routebox{background:#f1f5f9;padding:14px;border-radius:12px;margin:16px 0}.progress{height:7px;background:#dce3ea;border-radius:20px;overflow:hidden;margin:9px 0}.progress span{display:block;width:39%;height:100%;background:#16a36a}.alert{border:1px solid #e2e8f0;border-radius:12px;padding:13px;margin:10px 0;cursor:pointer}.alert.unread{border-color:#cbd5e1}.alert:hover{background:#f8fafc}.alert-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.alert-title{font-weight:700;font-size:14px}.alert-sub{font-size:11px;color:#64748b;margin-top:3px}.alert-meta{font-size:11px;color:#64748b;margin-top:10px;display:flex;justify-content:space-between}.alert-icon{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-size:17px;background:#fee2e2}.alert-icon.amberbg{background:#fef3c7}.notice{padding:13px;border-radius:11px;margin:13px 0;font-size:13px}.notice.rednotice{background:#fef2f2;border:1px solid #fecaca;color:#991b1b}.notice.ambernotice{background:#fffbeb;border:1px solid #fde68a;color:#92400e}.notice.greennotice{background:#ecfdf5;color:#166534}.notice.bluenotice{background:#eff6ff;color:#1e40af}.detailbox{background:#f1f5f9;padding:14px;border-radius:11px;margin:10px 0 16px}.detailrow{display:flex;justify-content:space-between;gap:12px;padding:8px 0;font-size:12px}.detailrow+.detailrow{border-top:1px solid #dce3ea}.action{width:100%;margin-top:14px}.center{text-align:center;padding:24px 8px}.successmark{width:76px;height:76px;border-radius:50%;background:#dcfce7;color:#15803d;display:grid;place-items:center;font-size:38px;margin:0 auto 16px}.footer{display:flex;justify-content:space-between;align-items:center;color:#64748b;font-size:11px;padding:0 3px}.hidden{display:none!important}.divider{border:0;border-top:1px solid #e2e8f0;margin:15px 0}.statusline{display:flex;justify-content:space-between;align-items:center;margin:12px 0;font-size:12px}.small{font-size:12px;color:#64748b}.toast{font-size:12px;color:#92400e;margin-top:8px}
+@media(min-width:600px){body{padding-top:34px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="brand"><div><h1>RouteLogic</h1><div class="tiny muted">DRIVER ALERTS · INTERACTIVE PROTOTYPE</div></div><span class="pill green">Prototype v1</span></header>
+  <section class="panel">
+    <div class="topline">
+      <div class="row"><div class="driver-icon">▣</div><div><strong>Driver app</strong><div class="tiny muted">Niko · Driver 024</div></div></div>
+      <span id="connectionBadge" class="pill green">Online</span>
+    </div>
+  </section>
+  <section class="controls">
+    <div class="between"><strong style="font-size:13px">SIMULATED DEVICE CONTROLS</strong><span class="tiny muted">Interactive</span></div>
+    <div class="between" style="margin-top:14px"><span>◉ Network connection</span><button class="btn secondary" id="networkBtn" onclick="toggleNetwork()">Go offline</button></div>
+    <div class="between" style="margin-top:10px"><span>➤ Active navigation</span><button class="btn secondary" id="navBtn" onclick="toggleNavigation()">On</button></div>
+    <div class="tiny muted" style="margin-top:16px">PROTOTYPE SCREENS · 3 core screens + history</div>
+    <nav class="tabs">
+      <button class="btn active" data-screen="dashboard" onclick="showScreen('dashboard')">Home</button>
+      <button class="btn secondary" data-screen="detail" onclick="showScreen('detail')">Details</button>
+      <button class="btn secondary" data-screen="success" onclick="showScreen('success')">Success</button>
+      <button class="btn secondary" data-screen="history" onclick="showScreen('history')">History</button>
+    </nav>
+    <main class="screen" id="screen"></main>
+  </section>
+  <footer class="footer"><span>DEMO DATA · LOCAL STATE ONLY</span><button class="btn secondary" onclick="resetDemo()">↻ Reset demo</button></footer>
+</div>
+<script>
+const initialAlerts=[
+{id:"EVT-1042",type:"STOP CANCELLED",title:"Stop cancelled",message:"Delivery stop #08 has been cancelled by dispatch. Do not proceed to this address.",route:"R-204 · North Milan",stop:"Stop #08 · Via Torino 18",priority:"Critical",delivery:"Delivered",status:"Unread",time:"10:42",action:"Skip cancelled stop"},
+{id:"EVT-1039",type:"TRAFFIC UPDATE",title:"Traffic delay detected",message:"Heavy traffic is affecting your route. Your estimated arrival time has increased by 15 minutes.",route:"R-204 · North Milan",stop:"Stop #12 · Corso Buenos Aires",priority:"Important",delivery:"Delivered",status:"Unread",time:"10:35",action:"Review updated ETA"},
+{id:"EVT-1032",type:"DEADLINE AT RISK",title:"Delivery deadline approaching",message:"Your scheduled delivery window is at risk due to accumulated delays.",route:"R-204 · North Milan",stop:"Stop #15 · Via Melchiorre Gioia",priority:"Important",delivery:"Delivered",status:"Acknowledged",time:"09:58",action:"Review delivery schedule"}
+];
+let alerts=structuredClone(initialAlerts),screen="dashboard",selectedId="EVT-1042",online=true,navigating=true,duplicateMessage=false;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function selected(){return alerts.find(a=>a.id===selectedId)||alerts[0]}
+function unread(){return alerts.filter(a=>a.status==="Unread").length}
+function showScreen(name){screen=name;render()}
+function openAlert(id){selectedId=id;showScreen("detail")}
+function render(){
+ document.querySelectorAll("[data-screen]").forEach(b=>{b.className="btn "+(b.dataset.screen===screen?"active":"secondary")});
+ $("connectionBadge").textContent=online?"Online":"Offline";$("connectionBadge").className="pill "+(online?"green":"amber");
+ $("networkBtn").textContent=online?"Go offline":"Reconnect";$("navBtn").textContent=navigating?"On":"Off";
+ const root=$("screen");
+ if(screen==="dashboard"){
+ root.innerHTML=`<div class="between"><div><h2>Good morning, Niko</h2><div class="small">Tuesday · Route R-204</div></div><div class="driver-icon">♙</div></div>
+ <div class="routebox"><div class="between"><strong>Today's route</strong><span class="pill green">In progress</span></div><h2 style="font-size:27px;margin-top:10px">18 stops</h2><div class="small">7 completed · 11 remaining</div><div class="progress"><span></span></div><div class="small">39% · North Milan · Estimated finish 14:30</div></div>
+ <div class="between"><div><h2 style="font-size:19px">Notifications</h2><div class="small">Your route updates</div></div><span class="pill ${unread()?"red":"green"}">${unread()} unread</span></div>
+ ${unread()?`<div class="notice ambernotice"><strong>⚠ Action required</strong><br>You have ${unread()} unread route updates. Review critical alerts before continuing.</div>`:`<div class="notice greennotice">✓ You're all caught up. No unread alerts.</div>`}
+ ${alerts.map(a=>`<div class="alert ${a.status==="Unread"?"unread":""}" onclick="openAlert('${a.id}')"><div class="alert-head"><div class="row"><div class="alert-icon ${a.priority==="Critical"?"":"amberbg"}">${a.priority==="Critical"?"!":"⚠"}</div><div><div class="alert-title">${esc(a.title)}</div><div class="alert-sub">${esc(a.type)}</div></div></div><span class="pill ${a.status==="Unread"?(a.priority==="Critical"?"red":"amber"):"green"}">${a.status==="Unread"?"New":"✓ Read"}</span></div><div class="alert-sub" style="margin-top:9px">${esc(a.route)} · ${esc(a.stop)}</div><div class="alert-meta"><span>${esc(a.time)}</span><strong style="color:#2563eb">View details →</strong></div></div>`).join("")}
+ <button class="btn secondary action" onclick="showScreen('history')">View notification history</button><hr class="divider"><strong style="font-size:13px">Prototype test actions</strong><p class="small">Simulate an incoming route event. Duplicate event IDs are rejected.</p><button class="btn action" onclick="simulateAlert()">＋ Simulate critical route update</button>${duplicateMessage?'<div class="toast">Duplicate prevented: this route event has already been generated.</div>':''}`;
+ }else if(screen==="detail"){
+ const a=selected(),ack=a.status==="Acknowledged",queued=a.delivery==="Queued";
+ root.innerHTML=`<div class="between"><button class="btn ghost" onclick="showScreen('dashboard')">← Back</button><span class="small">ALERT DETAILS</span></div><div style="margin-top:16px"><span class="pill ${a.priority==="Critical"?"red":"amber"}">${a.priority.toUpperCase()} PRIORITY</span><h2 style="margin-top:12px">${esc(a.title)}</h2><div class="small">${esc(a.type)} · ${esc(a.time)}</div></div>
+ <div class="notice ${a.priority==="Critical"?"rednotice":"ambernotice"}"><strong>${a.priority==="Critical"?"⚠ Critical route update":"⚠ Important route update"}</strong><br><br>${esc(a.message)}</div><strong style="font-size:14px">Affected route</strong><div class="detailbox"><div class="detailrow"><span class="muted">ROUTE</span><strong>${esc(a.route)}</strong></div><div class="detailrow"><span class="muted">AFFECTED STOP</span><strong>${esc(a.stop)}</strong></div><div class="detailrow"><span class="muted">EVENT ID</span><strong>${esc(a.id)}</strong></div></div><strong style="font-size:14px">Required action</strong><div class="notice bluenotice">✓ <strong>${esc(a.action)}</strong><br><br>Review this update and acknowledge it to confirm that you have received the information.</div>
+ <div class="statusline"><span class="muted">Delivery status</span><span class="pill ${queued?"amber":"green"}">${a.delivery}</span></div>
+ ${ack?'<div class="notice greennotice">✓ <strong>Already acknowledged</strong><br>This event has already been confirmed. No further acknowledgement is required.</div>':queued?'<div class="notice ambernotice">This notification is queued because your device is offline. Reconnect to receive it.</div>':'<button class="btn success action" onclick="acknowledge()">✓ Acknowledge alert</button>'}
+ <p class="small" style="text-align:center;margin-top:13px">One-tap acknowledgement · No disruptive navigation pop-up</p>`;
+ }else if(screen==="success"){
+ const a=selected();root.innerHTML=`<div class="center"><div class="successmark">✓</div><h2 style="color:#166534">Acknowledged!</h2><p class="small">Your response has been successfully recorded.</p><div class="detailbox" style="text-align:left;margin-top:20px"><div class="detailrow"><span class="muted">EVENT</span><strong>${esc(a.id)}</strong></div><div class="detailrow"><span class="muted">STATUS</span><span class="pill green">Acknowledged</span></div><div class="detailrow"><span class="muted">ACKNOWLEDGED AT</span><strong>Just now</strong></div></div><div class="notice greennotice">✓ <strong>Your route information is up to date.</strong></div><button class="btn action" onclick="showScreen('dashboard')">Return to dashboard</button><button class="btn secondary action" onclick="showScreen('history')">View acknowledgement history</button></div>`;
+ }else{
+ root.innerHTML=`<div class="between"><button class="btn ghost" onclick="showScreen('dashboard')">← Back</button><span class="pill blue">${alerts.length} total</span></div><h2 style="margin-top:12px">Notification history</h2><p class="small">All route updates and their delivery status</p>
+ ${alerts.map(a=>`<div class="alert" onclick="openAlert('${a.id}')"><div class="alert-head"><strong class="alert-title">${esc(a.title)}</strong><span class="pill ${a.status==="Acknowledged"?"green":a.delivery==="Queued"?"amber":"blue"}">${a.status==="Acknowledged"?"Acknowledged":a.delivery==="Queued"?"Queued":"Unread"}</span></div><div class="alert-sub">${esc(a.route)} · ${esc(a.time)}</div><div class="alert-meta"><span>${esc(a.priority)} priority</span><strong style="color:#2563eb">View →</strong></div></div>`).join("")}
+ <div class="routebox"><strong>Delivery tracking</strong><div class="detailrow"><span class="muted">Delivered</span><strong>${alerts.filter(a=>a.delivery==="Delivered").length}</strong></div><div class="detailrow"><span class="muted">Queued</span><strong>${alerts.filter(a=>a.delivery==="Queued").length}</strong></div><div class="detailrow"><span class="muted">Acknowledged</span><strong>${alerts.filter(a=>a.status==="Acknowledged").length}</strong></div></div>`;
+ }
+}
+function acknowledge(){const a=selected();if(a.status==="Acknowledged"||a.delivery!=="Delivered")return;a.status="Acknowledged";a.ackTime=new Date().toLocaleTimeString();showScreen("success")}
+function simulateAlert(){if(alerts.some(a=>a.id==="EVT-1050")){duplicateMessage=true;render();return}alerts.unshift({id:"EVT-1050",type:"ROUTE CHANGE",title:"New stop assigned",message:"Dispatch has assigned a new delivery stop to your route. Review the updated stop before continuing.",route:"R-204 · North Milan",stop:"Stop #18 · Via della Moscova",priority:"Critical",delivery:online?"Delivered":"Queued",status:"Unread",time:"Now",action:"Review new stop"});duplicateMessage=false;render()}
+function toggleNetwork(){online=!online;if(online)alerts.forEach(a=>{if(a.delivery==="Queued")a.delivery="Delivered"});render()}
+function toggleNavigation(){navigating=!navigating;render()}
+function resetDemo(){alerts=structuredClone(initialAlerts);screen="dashboard";selectedId="EVT-1042";online=true;navigating=true;duplicateMessage=false;render()}
+render();
+</script>
+</body>
+</html>

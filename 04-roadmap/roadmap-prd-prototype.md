@@ -1,23 +1,43 @@
-# Roadmap, PRD & Prototype
+# Feature Roadmap, Module 4 · RouteLogic Velocity
 
-> **Module 4 · ★ Deliverable 4.** Repo file `04-roadmap/roadmap-prd-prototype.md` — part of your submission.
-> Do the lab in the **Module 4 · Exercise 1 Guide** (linked from the Module 4 deck), then click **⬇ Download .md** — it saves as this exact file. Commit it here.
-> It becomes the **Roadmap, PRD & Prototype** slide of your Module 6 final deck. (Your Module 4 · Exercise 2 PRD sprint lands in `prd-and-prototype.md`.)
+**Team:** 2 engineers + 1 designer + 1 CS lead
 
-## High-level product roadmap
+## Strategic anchors
+- **Persona:** A frontline delivery driver who uses RouteLogic to navigate routes, complete stops, and record proof of delivery throughout the working day.
+- **Primary metric:** Percentage of delivery routes completed without manual workarounds - This measures the percentage of drivers who complete their assigned routes using RouteLogic without relying on paper manifests, WhatsApp messages, or manual recovery of lost route data. An increase in this metric would indicate improved platform reliability, greater user trust, and reduced operational friction.
+- **Moment of misery:** Critical technical failures interrupt deliveries: The app crashes during routes with more than approximately 40 stops, causing drivers to lose their remaining delivery information. They must contact the office to recover their route, wasting valuable time and disrupting operations.
+- **Guardrail:** Delivery Completion Rate - The percentage of assigned deliveries successfully completed must not decrease while improving RouteLogic's reliability. This ensures that changes to the core dispatch experience do not negatively affect drivers' ability to complete their daily deliveries or disrupt existing customer workflows.
 
-_Future direction, key milestones, and phased execution over time._
+## Scoring
+| Feature | Value | Effort | Quadrant | Decision | Rationale |
+|---|---|---|---|---|---|
+| B1 One-Click Compliance Checklist | 2 | 2 | Fill-In | Later |  |
+| B2 Smart Daily Report Auto-Fill | 1 | 4 | Time Sinker | Cut |  |
+| B3 Shift Handoff Wizard | 2 | 3 | Time Sinker | Cut |  |
+| B4 Mobile-First Coordinator Dashboard | 2 | 4 | Time Sinker | Cut |  |
+| B5 Step Progress Indicator | 2 | 1 | Fill-In | Later |  |
+| B6 Driver Alert Notifications | 4 | 2 | Quick Win | Now |  |
+| B7 Contextual AI ETA Display | 1 | 3 | Time Sinker | Cut |  |
+| B8 Fleet Analytics Manager View | 1 | 4 | Time Sinker | Cut |  |
+| B9 Compliance Audit Trail Export | 1 | 2 | Fill-In | Later |  |
+| B10 In-App Coordinator Training | 2 | 2 | Fill-In | Later |  |
 
-_____
+## Roadmap
+### NOW, Pilot (4 weeks, 3 accounts)
+- **B6 Driver Alert Notifications**, _rationale_
 
-## PRD snippets
+### NEXT, GA Release (weeks 5-8)
+- _(none)_
 
-_The key elements of your simplified PRD._
+### LATER, backlog
+- **B1 One-Click Compliance Checklist**, _rationale_
+- **B5 Step Progress Indicator**, _rationale_
+- **B9 Compliance Audit Trail Export**, _rationale_
+- **B10 In-App Coordinator Training**, _rationale_
 
-_____
-
-## Wireframes / prototype
-
-_A visual or interactive model of your proposed solution._
-
-_[screenshot or link to your prototype]_
+### ✂ Cut List
+- **B2 Smart Daily Report Auto-Fill**, _rationale_
+- **B3 Shift Handoff Wizard**, _rationale_
+- **B4 Mobile-First Coordinator Dashboard**, _rationale_
+- **B7 Contextual AI ETA Display**, _rationale_
+- **B8 Fleet Analytics Manager View**, _rationale_
